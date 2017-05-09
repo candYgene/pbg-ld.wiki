@@ -5,7 +5,7 @@
 ![Workflow](https://github.com/candYgene/pbg-ld/blob/master/doc/img/data_flow.png)  
 **Fig 1. Biological entities and data flow in tomato SGN-LD.**
 
-**Platform:** [Virtuoso Universal Server (OSE)](https://github.com/openlink/virtuoso-opensource). The installation and deployment instructions can be found [here](https://github.com/DTL-FAIRData/ODEX4all-UseCases/blob/master/VLPB/README.md).
+**Platform:** [Virtuoso Universal Server (OSE)](https://github.com/openlink/virtuoso-opensource). The installation and deployment instructions can be found [here](https://github.com/candYgene/pbg-ld/blob/master/README.md).
   
 **Data sources:**
  
@@ -14,7 +14,7 @@
     * [_Solanum lycopersicum_](ftp://ftp.solgenomics.net/genomes/Solanum_lycopersicum/annotation/ITAG2.4_release/)
     * [_Solanum pennellii_](ftp://ftp.solgenomics.net/genomes/Solanum_pennellii/)
 
-  * QTLs extracted from [Europe PMC](https://europepmc.org/) articles/tables. Note: This work has been part of the [candYgene](https://www.esciencecenter.nl/project/prediction-of-candidate-genes-for-traits-using-interoperable-genome-annotat) NLeSC project in collaboration with Plant Breeding, Wageningen University & Research.
+  * QTLs extracted from [Europe PMC](https://europepmc.org/) articles/tables.
 
 * _RDF sources_
   * [Ensembl Plants](http://plants.ensembl.org/): [tomato](ftp://ftp.ensemblgenomes.org/pub/plants/release-33/rdf/solanum_lycopersicum) genome annotations (release 33)
