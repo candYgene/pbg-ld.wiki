@@ -5,12 +5,12 @@
 ![Workflow](https://github.com/candYgene/pbg-ld/blob/master/doc/img/data_flow.png)  
 **Fig 1. Biological entities and data flow in tomato SGN-LD.**
 
-**Platform:** [Virtuoso Universal Server (OSE)](https://github.com/openlink/virtuoso-opensource). The installation and deployment instructions can be found [here](https://github.com/candYgene/pbg-ld/blob/master/README.md).
+**Platform:** [Virtuoso Universal Server (OSE)](https://github.com/openlink/virtuoso-opensource). The installation and deployment instructions can be found [here](../../blob/master/README.md).
   
 **Data sources:**
  
 * _Non-RDF sources_
-  * [SGN](https://solgenomics.net/): (wild) tomato genome annotations and genetic markers (detailed description [here](https://github.com/DTL-FAIRData/ODEX4all-UseCases/wiki/SGN-tomato-data-description))
+  * [SGN](https://solgenomics.net/): (wild) tomato genome annotations and genetic markers (detailed description [here](../SGN-tomato-data-description))
     * [_Solanum lycopersicum_](ftp://ftp.solgenomics.net/genomes/Solanum_lycopersicum/annotation/ITAG2.4_release/)
     * [_Solanum pennellii_](ftp://ftp.solgenomics.net/genomes/Solanum_pennellii/)
 
@@ -31,16 +31,16 @@
   * [PaxDb](http://pax-db.org/)
 
 **Features:**
-* web-based [Faceted Browser](https://github.com/candYgene/pbg-ld/wiki/Faceted-Browser) on Linked Data sets
+* web-based [Faceted Browser](../Faceted-Browser) on Linked Data sets
   * (Google-like)_Text Search_ (e.g. `fruit quality`, `Myb 12`, `SGN-M6466`)
   * _Entity Label Lookup_ including genome, chromosome/location (`chromosome 11`), QTL (`QTL:PMC4321030_4_1_54`), trait (`fruit ripening`), genetic marker (`variation gene231_0-i11`), gene symbol/ID (`gene Solyc11g008770.1`), protein accession/ID (`K4D5D7`), GO term/ID (`GO:0009835`), pathway (`carotenoid biosynthesis`)
   * _Entity URI Lookup_ (e.g. `http://purl.obolibrary.org/obo/TO_0002728`)
-* programmatic data access via SPARQL endpoint including some [example queries & output](https://github.com/candYgene/pbg-ld/wiki/Example-SPARQL-queries)
+* programmatic data access via SPARQL endpoint including some [example queries & output](../Example-SPARQL-queries)
 * [Docker](https://www.docker.com/)-_ized_ Virtuoso server to easy on premise deployment
 * automated data ingest & reconciliation procedures, which can aid in future updates of the platform when new releases of data sources become available
 
 **Current issues & limitations**
-* see [this](https://github.com/candYgene/pbg-ld/issues) list of open (or closed) issues
+* see [this](../../issues) list of open (or closed) issues
 * making tomato SGN data (in GFF) and QTLs from literature (in CSV) available in RDF requires manual effort aided by OpenRefine and a custom script in Python
 * (non-)RDF data quality & curation (e.g. some Ensembl links to other resources)
 * data licensing & re-use by private partners
