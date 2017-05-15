@@ -31,16 +31,16 @@
   * [PaxDb](http://pax-db.org/)
 
 **Features:**
-* web-based [Faceted Browser](../Faceted-Browser) on Linked Data sets
+* web-based [Faceted Browser](Faceted-Browser) on Linked Data sets
   * (Google-like)_Text Search_ (e.g. `fruit quality`, `Myb 12`, `SGN-M6466`)
   * _Entity Label Lookup_ including genome, chromosome/location (`chromosome 11`), QTL (`QTL:PMC4321030_4_1_54`), trait (`fruit ripening`), genetic marker (`variation gene231_0-i11`), gene symbol/ID (`gene Solyc11g008770.1`), protein accession/ID (`K4D5D7`), GO term/ID (`GO:0009835`), pathway (`carotenoid biosynthesis`)
   * _Entity URI Lookup_ (e.g. `http://purl.obolibrary.org/obo/TO_0002728`)
-* programmatic data access via SPARQL endpoint including some [example queries & output](../Example-SPARQL-queries)
+* programmatic data access via SPARQL endpoint including some [example queries & output](Example-SPARQL-queries)
 * [Docker](https://www.docker.com/)-_ized_ Virtuoso server to easy on premise deployment
 * automated data ingest & reconciliation procedures, which can aid in future updates of the platform when new releases of data sources become available
 
 **Current issues & limitations**
-* see [this](../../issues) list of open (or closed) issues
+* see [this](../issues) list of open (or closed) issues
 * making tomato SGN data (in GFF) and QTLs from literature (in CSV) available in RDF requires manual effort aided by OpenRefine and a custom script in Python
 * (non-)RDF data quality & curation (e.g. some Ensembl links to other resources)
 * data licensing & re-use by private partners
