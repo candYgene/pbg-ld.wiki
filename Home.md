@@ -10,7 +10,7 @@
 **Data sources:**
  
 * _Non-RDF sources_
-  * [SGN](https://solgenomics.net/): (wild) tomato genome annotations and genetic markers (detailed description [here](../SGN-tomato-data-description))
+  * [SGN](https://solgenomics.net/): (wild) tomato genome annotations and genetic markers (detailed description [here](SGN-tomato-data-description))
     * [_Solanum lycopersicum_](ftp://ftp.solgenomics.net/genomes/Solanum_lycopersicum/annotation/ITAG2.4_release/)
     * [_Solanum pennellii_](ftp://ftp.solgenomics.net/genomes/Solanum_pennellii/)
 
