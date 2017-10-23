@@ -287,7 +287,7 @@ ORDER BY ?trait_name
 |[SP:0000198](http://purl.obolibrary.org/obo/SP_0000198)|yield|19
 
 
-**7. List QTLs and associated gene/transcript IDs for the trait `days to fruit ripening`**
+**7. List QTLs and associated gene/transcript IDs for the trait `days to fruit ripening` ([SP:0000366](http://purl.obolibrary.org/obo/)).**
 ```
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
