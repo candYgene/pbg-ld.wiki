@@ -32,7 +32,7 @@ PREFIX term: <http://rdf.ebi.ac.uk/terms/ensembl/>
 PREFIX taxon: <http://identifiers.org/taxonomy/>
 ```
 
-**1. Count genomic features in the (wild) tomato genome from the SGN and EnsemblPlants databases.**
+**1. Count genomic features in the annotated (wild) tomato genome from the SGN and EnsemblPlants databases.**
 ```
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 
@@ -124,7 +124,7 @@ WHERE { ?s a uniprot:Protein }
 |---
 |33952
 
-**3. Count triples using i) `fruit ripening` phrase, ii) `fruit AND ripening` bag-of-words or iii) `fruit*` keyword search across all RDF graphs in SGN-LD.**
+**3. Count triples using i) `fruit ripening` phrase, ii) `fruit AND ripening` bag-of-words or iii) `fruit*` keyword search across all RDF graphs available in the platform.**
 ```
 SELECT COUNT(*) AS ?n
 WHERE {
@@ -205,7 +205,7 @@ ORDER BY ?gene_name
 |PME1.9|[Solyc07g064170.2](https://solgenomics.net/locus/Solyc00g005000.2/view)|[P14280](http://purl.uniprot.org/uniprot/P14280)|[PME1_SOLLC](http://purl.uniprot.org/uniprot/P14280)|Pectinesterase 1|fruit ripening|[GO:0009835](http://purl.obolibrary.org/obo/GO_0009835)|biological_process
 |PME2.1|[Solyc07g064180.2](https://solgenomics.net/locus/Solyc00g005000.2/view)|[P09607](http://purl.uniprot.org/uniprot/P09607)|[PME21_SOLLC](http://purl.uniprot.org/uniprot/P09607)|Pectinesterase 2.1|fruit ripening|[GO:0009835](http://purl.obolibrary.org/obo/GO_0009835)|biological_process
 
-**5. Summarize tomato QTL data extracted from Europe PMC. Note: Not all QTLs could be mapped to chromosomal locations (via genetic markers) available in the SGN RDF graphs.**
+**5. Summarize tomato QTL data extracted from Europe PMC. Note that only markers flanking QTLs were mapped to chromosomal locations.**
 ```
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX faldo: <http://biohackathon.org/resource/faldo#>
@@ -227,7 +227,7 @@ WHERE {
 |---|---|---
 |6|512|227
 
-**6. List traits (terms from PO, TO and SPTO ontologies) associated with the extracted QTLs.**
+**6. List traits (i.e. terms from PO, TO and SPTO ontologies) and associated QTLs.**
 ```
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
