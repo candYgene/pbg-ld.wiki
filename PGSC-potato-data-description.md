@@ -14,4 +14,11 @@ grep PGSC0003DMC400026562  PGSC_DM_V403_genes.gff
 ST4.03ch01	BestORF	CDS	161722	161785	.	-	0	ID=PGSC0003DMC400026562;Parent=PGSC0003DMT400039134;name="Defensin J1-2"
 ST4.03ch01	BestORF	CDS	160499	160659	.	-	2	ID=PGSC0003DMC400026562;Parent=PGSC0003DMT400039134;name="Defensin J1-2"
 ```
-`python SIGA.py db -uV PGSC_DM_V403_genes.gff`
+```
+python SIGA.py db -uV PGSC_DM_V403_genes.gff
+2018-11-06 20:17:15,113 - INFO - Populating features
+Traceback (most recent call last):t-order relations: 286000 features
+  File "/home/arnikz/Downloads/gitrepos/candYgene/siga/.venv3/lib/python3.6/site-packages/gffutils/parser.py", line 164, in _split_keyvals
+    assert len(item) == 1, item
+AssertionError: ['name', '"LEAUX', 'ARABIDOPSIS auxin-regulated protein homolog"']
+```
