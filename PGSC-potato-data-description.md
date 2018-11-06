@@ -22,3 +22,4 @@ Traceback (most recent call last):t-order relations: 286000 features
     assert len(item) == 1, item
 AssertionError: ['name', '"LEAUX', 'ARABIDOPSIS auxin-regulated protein homolog"']
 ```
+`sed 's/LEAUX=ARABIDOPSIS //' PGSC_DM_V403_genes.gff`
