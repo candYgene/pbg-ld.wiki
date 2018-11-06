@@ -7,3 +7,10 @@ PGSC_DM_V403_genes.gff.zip
 PGSC_DM_V403_DArT.gff.zip
 potato_69011SNPs_potato_dm_v4.03.gff3.zip
 ```
+Notes: Duplicate gene ID in GFF.
+
+```
+grep PGSC0003DMC400026562  PGSC_DM_V403_genes.gff
+ST4.03ch01	BestORF	CDS	161722	161785	.	-	0	ID=PGSC0003DMC400026562;Parent=PGSC0003DMT400039134;name="Defensin J1-2"
+ST4.03ch01	BestORF	CDS	160499	160659	.	-	2	ID=PGSC0003DMC400026562;Parent=PGSC0003DMT400039134;name="Defensin J1-2"
+```
