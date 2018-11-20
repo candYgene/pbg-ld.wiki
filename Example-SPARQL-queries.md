@@ -43,7 +43,9 @@ SELECT
 WHERE {
    GRAPH <http://solgenomics.net/genome/Solanum_lycopersicum> {
    # http://solgenomics.net/genome/Solanum_pennellii
-   # http://plants.ensembl.org/Solanum_lycopersicum                             
+   # http://solgenomics.net/genome/Solanum_tuberosum
+   # http://plants.ensembl.org/Solanum_lycopersicum
+   # http://plants.ensembl.org/Solanum_tuberosum                             
       ?ft a ?feature_type .
       FILTER regex(?feature_type, obo:SO_) .
       BIND(concat('[', replace(replace(str(?feature_type), '.+\\/', ''), '_', ':'), '](', ?feature_type, ')') AS ?feature_id)
@@ -107,6 +109,8 @@ _Solanum lycopersicum_ (EnsemblPlants)
 |pseudogenic_tRNA|[SO:0000778](http://purl.obolibrary.org/obo/SO_0000778)|76
 |chromosome|[SO:0000340](http://purl.obolibrary.org/obo/SO_0000340)|13
 |RNA|[SO:0000356](http://purl.obolibrary.org/obo/SO_0000356)|2
+
+TODO: Add results for _S. tuberosum_.
 
 Note: The chromosome counts include chr.00 (pseudomolecule).
 
