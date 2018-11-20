@@ -1,3 +1,5 @@
+TODO: Update queries & results for (wild)tomato and potato species.
+
 **Namespace prefixes**
 * some boilerplate (e.g. check [prefix.cc](http://prefix.cc/) lookup service)
 ```
@@ -110,23 +112,27 @@ _Solanum lycopersicum_ (EnsemblPlants)
 |chromosome|[SO:0000340](http://purl.obolibrary.org/obo/SO_0000340)|13
 |RNA|[SO:0000356](http://purl.obolibrary.org/obo/SO_0000356)|2
 
-TODO: Add results for _S. tuberosum_.
-
 Note: The chromosome counts include chr.00 (pseudomolecule).
 
-**2. Count protein accessions in the tomato proteome from the UniProt database.**
+**2. Count proteins in tomato and potato proteomes according to the UniProt database.**
 ```
 PREFIX uniprot: <http://purl.uniprot.org/core/>
 
 SELECT
+   ?g
    COUNT(*) AS ?n
-FROM <http://www.uniprot.org/proteomes/Solanum_lycopersicum>
-WHERE { ?s a uniprot:Protein }
+WHERE {
+   GRAPH ?g {
+      ?s a uniprot:Protein .
+   }
+}
+GROUP BY ?g
 ```
 
-|n
-|---
-|33952
+|g|n
+|---|---
+|http://www.uniprot.org/proteomes/Solanum_lycopersicum|33952
+|http://www.uniprot.org/proteomes/Solanum_tuberosum|53105
 
 **3. Count triples using i) `fruit ripening` phrase, ii) `fruit AND ripening` bag-of-words or iii) `fruit*` keyword search across all RDF graphs available in the platform.**
 ```
