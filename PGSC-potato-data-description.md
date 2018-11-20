@@ -29,6 +29,6 @@ AssertionError: ['name', '"LEAUX', 'ARABIDOPSIS auxin-regulated protein homolog"
 cp PGSC_DM_V403_genes.db{,.org}
 cp PGSC_DM_V403_DArT.db{,.org}
 
-sqlite3 PGSC_DM_V403_genes.db 'update features set seqid=cast(replace(seqid,"ST4.03ch","") as number)'
+sqlite3 PGSC_DM_V403_genes.db "update features set seqid=cast(replace(seqid, 'ST4.03ch', '') as number)"
 sqlite3 PGSC_DM_V403_DArT.db "update features set seqid=cast(replace(seqid, 'ST4.03ch', '') as number)"
-``
+```
