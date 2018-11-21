@@ -3,7 +3,7 @@
 **Output**: Semantic integration of plant genomic and phenotypic data to enable ranking of candidate genes associated with _fruit ripening_ in tomatoes (_Solanum lycopersicum_).
 
 ![Workflow](https://github.com/candYgene/pbg-ld/blob/master/doc/img/data_flow.png)  
-**Fig 1. Biological entities and data flow in tomato SGN-LD.**
+**Fig 1. Biological entities and data flow.** TODO: Add potato graphs.
 
 **Platform:** [Virtuoso Universal Server (OSE)](https://github.com/openlink/virtuoso-opensource). The installation and deployment instructions can be found [here](../blob/master/README.md).
   
