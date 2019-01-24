@@ -16,6 +16,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 * domain-specific
 ```
 PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX obo: <http://www.geneontology.org/formats/oboInOwl#>
 PREFIX sio: <http://semanticscience.org/resource/>
 PREFIX pubmed: <http://identifiers.org/pubmed/>
 PREFIX faldo: <http://biohackathon.org/resource/faldo#>
