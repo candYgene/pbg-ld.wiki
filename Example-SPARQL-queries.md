@@ -36,10 +36,11 @@ PREFIX taxon: <http://identifiers.org/taxonomy/>
 
 **1. Count genomic features in the annotated (wild) tomato genome from the SGN and EnsemblPlants databases.**
 ```
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 
 SELECT
-   str(?feature_name) AS ?feature_name
+   ?feature_name
    ?feature_id
    COUNT(*) AS ?n
 WHERE {
