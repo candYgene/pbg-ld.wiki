@@ -35,13 +35,15 @@ PREFIX taxon: <http://identifiers.org/taxonomy/>
 ```
 
 **1. Count genomic features in the annotated (wild) tomato genome from the SGN and EnsemblPlants databases.**
+
 ```
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX obo: <http://purl.obolibrary.org/obo/>
-
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX obo: <http://www.geneontology.org/formats/oboInOwl#>
 SELECT
-   ?feature_name
    ?feature_id
+   ?feature_name
+   ?feature_uri
    COUNT(*) AS ?n
 WHERE {
    GRAPH <http://solgenomics.net/genome/Solanum_lycopersicum> {
@@ -49,71 +51,39 @@ WHERE {
    # http://solgenomics.net/genome/Solanum_tuberosum
    # http://plants.ensembl.org/Solanum_lycopersicum
    # http://plants.ensembl.org/Solanum_tuberosum                             
-      ?ft a ?feature_type .
-      FILTER regex(?feature_type, obo:SO_) .
-      BIND(concat('[', replace(replace(str(?feature_type), '.+\\/', ''), '_', ':'), '](', ?feature_type, ')') AS ?feature_id)
+      ?feature a ?feature_uri .
    }
    GRAPH <http://purl.obolibrary.org/obo/so.owl> {
-      ?feature_type rdfs:label ?feature_name
+      ?feature_uri a owl:Class ;
+         rdfs:label ?feature_name ;
+         obo:id ?feature_id .
    }
 }
-GROUP BY ?feature_name ?feature_id
+GROUP BY ?feature_id ?feature_name ?feature_uri
 ORDER BY DESC(?n)
 ```
 
 _Solanum lycopersicum_ (SGN)
 
-|feature_name|feature_id|n
-|------------|----------|---
-|exon|[SO:0000147](http://purl.obolibrary.org/obo/SO_0000147)|160001
-|CDS|[SO:0000316](http://purl.obolibrary.org/obo/SO_0000316)|157233
-|intron|[SO:0000188](http://purl.obolibrary.org/obo/SO_0000188)|125276
-|protein_coding_gene|[SO:0001217](http://purl.obolibrary.org/obo/SO_0001217)|34725
-|protein_coding_primary_transcript|[SO:0000120](http://purl.obolibrary.org/obo/SO_0000120)|34725
-|genetic_marker|[SO:0001645](http://purl.obolibrary.org/obo/SO_0001645)|30718
-|three_prime_UTR|[SO:0000205](http://purl.obolibrary.org/obo/SO_0000205)|15343
-|five_prime_UTR|[SO:0000204](http://purl.obolibrary.org/obo/SO_0000204)|13548
-|chromosome|[SO:0000340](http://purl.obolibrary.org/obo/SO_0000340)|13
-|genome|[SO:0001026](http://purl.obolibrary.org/obo/SO_0001026)|1
-
 ***
 
 _Solanum pennellii_ (SGN)
 
-|feature_name|feature_id|n
-|------------|----------|---
-|exon|[SO:0000147](http://purl.obolibrary.org/obo/SO_0000147)|278874
-|CDS|[SO:0000316](http://purl.obolibrary.org/obo/SO_0000316)|252950
-|intron|[SO:0000188](http://purl.obolibrary.org/obo/SO_0000188)|204027
-|protein_coding_primary_transcript|[SO:0000120](http://purl.obolibrary.org/obo/SO_0000120)|48923
-|protein_coding_gene|[SO:0001217](http://purl.obolibrary.org/obo/SO_0001217)|44965
-|genetic_marker|[SO:0001645](http://purl.obolibrary.org/obo/SO_0001645)|2225
-|chromosome|[SO:0000340](http://purl.obolibrary.org/obo/SO_0000340)|13
-|genome|[SO:0001026](http://purl.obolibrary.org/obo/SO_0001026)|1
+***
+
+_Solanum tuberosum_ (SGN)
 
 ***
 
 _Solanum lycopersicum_ (EnsemblPlants)
 
-|feature_name|feature_id|n
-|------------|----------|---
-|exon|[SO:0000147](http://purl.obolibrary.org/obo/SO_0000147)|162535
-|protein_coding_primary_transcript|[SO:0000120](http://purl.obolibrary.org/obo/SO_0000120)|34725
-|protein_coding_gene|[SO:0001217](http://purl.obolibrary.org/obo/SO_0001217)|33785
-|miRNA|[SO:0000276](http://purl.obolibrary.org/obo/SO_0000276)|3153
-|miRNA_gene|[SO:0001265](http://purl.obolibrary.org/obo/SO_0001265)|3153
-|tRNA_gene|[SO:0001272](http://purl.obolibrary.org/obo/SO_0001272)|908
-|snoRNA|[SO:0000275](http://purl.obolibrary.org/obo/SO_0000275)|390
-|snoRNA_gene|[SO:0001267](http://purl.obolibrary.org/obo/SO_0001267)|390
-|snRNA_gene|[SO:0001268](http://purl.obolibrary.org/obo/SO_0001268)|255
-|snRNA|[SO:0000274](http://purl.obolibrary.org/obo/SO_0000274)|255
-|rRNA|[SO:0000252](http://purl.obolibrary.org/obo/SO_0000252)|94
-|rRNA_gene|[SO:0001637](http://purl.obolibrary.org/obo/SO_0001637)|94
-|pseudogenic_tRNA|[SO:0000778](http://purl.obolibrary.org/obo/SO_0000778)|76
-|chromosome|[SO:0000340](http://purl.obolibrary.org/obo/SO_0000340)|13
-|RNA|[SO:0000356](http://purl.obolibrary.org/obo/SO_0000356)|2
+***
 
-Note: The chromosome counts include chr.00 (pseudomolecule).
+_Solanum_tuberosum_ (EnsemblPlants)
+
+***
+
+Note: The chromosome counts include chr.0 (pseudomolecule).
 
 **2. Count proteins in tomato and potato proteomes according to the UniProt database.**
 ```
